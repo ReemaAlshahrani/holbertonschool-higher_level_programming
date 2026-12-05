@@ -1,20 +1,34 @@
-The BaseGeometry Class
+The ``7-base_geometry`` module
 ======================
 
-How to import the module and class:
+Using ``BaseGeometry``
+-------------------
+
+Importing class from module:
     >>> BaseGeometry = __import__('7-base_geometry').BaseGeometry
 
-Testing area() method (raises Exception):
+Instantiating class:
     >>> bg = BaseGeometry()
+    >>> type(bg)
+    <class '7-base_geometry.BaseGeometry'>
+
+Testing area() method:
     >>> bg.area()
     Traceback (most recent call last):
     ...
     Exception: area() is not implemented
 
-Testing valid integer validation:
+Testing valid integer inputs:
+    >>> bg.integer_validator("my_int", 12)
+    >>> bg.integer_validator("width", 89)
     >>> bg.integer_validator("age", 1)
 
-Testing invalid types (raises TypeError):
+Testing invalid types (TypeError):
+    >>> bg.integer_validator("name", "John")
+    Traceback (most recent call last):
+    ...
+    TypeError: name must be an integer
+
     >>> bg.integer_validator("age", "4")
     Traceback (most recent call last):
     ...
@@ -45,13 +59,29 @@ Testing invalid types (raises TypeError):
     ...
     TypeError: age must be an integer
 
-Testing values less than or equal to 0 (raises ValueError):
+    >>> bg.integer_validator("age", 13.5)
+    Traceback (most recent call last):
+    ...
+    TypeError: age must be an integer
+
+Testing missing arguments (TypeError):
+    >>> bg.integer_validator("age")
+    Traceback (most recent call last):
+    ...
+    TypeError: integer_validator() missing 1 required positional argument: 'value'
+
+    >>> bg.integer_validator()
+    Traceback (most recent call last):
+    ...
+    TypeError: integer_validator() missing 2 required positional arguments: 'name' and 'value'
+
+Testing invalid values (ValueError):
     >>> bg.integer_validator("age", 0)
     Traceback (most recent call last):
     ...
     ValueError: age must be greater than 0
 
-    >>> bg.integer_validator("age", -4)
+    >>> bg.integer_validator("distance", -4)
     Traceback (most recent call last):
     ...
-    ValueError: age must be greater than 0
+    ValueError: distance must be greater than 0
